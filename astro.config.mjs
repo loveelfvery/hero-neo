@@ -2,12 +2,12 @@ import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
-// 自定义域 hero-neo.com 使用根路径；仅当显式设置 BASE_PATH 时才加子路径（旧 github.io/hero-neo）
+// GitHub Pages 项目站：/hero-neo；本地不设 BASE_PATH 即为根路径
 const basePath = process.env.BASE_PATH?.replace(/\/$/, '') || '';
 
 // https://astro.build/config
 export default defineConfig({
-  site: process.env.SITE_URL || 'https://hero-neo.com',
+  site: process.env.SITE_URL || 'https://loveelfvery.github.io/hero-neo',
   base: basePath || undefined,
   integrations: [mdx(), sitemap()],
 });

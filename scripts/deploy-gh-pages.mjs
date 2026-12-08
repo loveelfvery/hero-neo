@@ -1,14 +1,15 @@
 #!/usr/bin/env node
 /**
  * 发布到 GitHub Pages（gh-pages 分支，无需 workflow 权限）
- * 线上：https://hero-neo.com（自定义域；部署前请在 DNS 配置 DOMAIN.md）
+ * 线上：https://loveelfvery.github.io/hero-neo/
  */
 import { spawn } from 'node:child_process';
 import { cpSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-const SITE_URL = process.env.SITE_URL || 'https://hero-neo.com';
+const SITE_URL = 'https://loveelfvery.github.io/hero-neo';
+const BASE_PATH = '/hero-neo';
 const REPO = 'https://github.com/loveelfvery/hero-neo.git';
 
 function run(cmd, args, opts = {}) {
@@ -29,9 +30,9 @@ function runGit(args, cwd) {
 
 async function main() {
   console.log('== deploy: build ==');
-  const buildEnv = { ...process.env, SITE_URL };
-  delete buildEnv.BASE_PATH;
-  await run('npm', ['run', 'build'], { env: buildEnv });
+  await run('npm', ['run', 'build'], {
+    env: { ...process.env, SITE_URL, BASE_PATH },
+  });
 
   const stage = mkdtempSync(join(tmpdir(), 'hero-neo-pages-'));
   console.log('== deploy: stage ==', stage);
@@ -47,7 +48,6 @@ async function main() {
 
   rmSync(stage, { recursive: true, force: true });
   console.log(`== deploy: OK → ${SITE_URL}/ ==`);
-  console.log('(DNS 未生效前请仍用 https://loveelfvery.github.io/hero-neo/ )');
 }
 
 main().catch((err) => {

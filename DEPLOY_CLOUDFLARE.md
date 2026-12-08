@@ -1,15 +1,10 @@
 # Hero Neo 个人站 · 上线与托管
 
-## 当前线上地址
+## 当前线上地址（GitHub Pages）
 
-| 地址 | 说明 |
-|------|------|
-| **https://hero-neo.com** | 主域名（需在注册商按 [DOMAIN.md](./DOMAIN.md) 配 DNS） |
-| https://loveelfvery.github.io/hero-neo/ | 自定义域生效后 GitHub 会跳转；未配 DNS 前可能样式/路径异常 |
+**https://loveelfvery.github.io/hero-neo/**
 
-更新内容：**`npm run deploy:pages`** → 约 1～2 分钟生效。
-
-域名与 DNS 详见 **[DOMAIN.md](./DOMAIN.md)**。
+更新内容：**`npm run deploy:pages`** → 约 1～2 分钟生效。自定义域说明见（可选）[DOMAIN.md](./DOMAIN.md)。
 
 ---
 
