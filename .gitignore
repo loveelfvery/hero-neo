@@ -73,3 +73,6 @@ out/
 
 *.local
 *.secrets
+
+# 本地素材（证书/作品集），勿提交
+suggestions/

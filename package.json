@@ -18,7 +18,7 @@
     "type": "git",
     "url": "https://github.com/loveelfvery/hero-neo.git"
   },
-  "homepage": "https://loveelfvery.github.io/hero-neo/",
+  "homepage": "https://hero-neo.com",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
