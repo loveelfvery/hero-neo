@@ -13,10 +13,19 @@ const BASE_PATH = '/hero-neo';
 const REPO = 'https://github.com/loveelfvery/hero-neo.git';
 
 function run(cmd, args, opts = {}) {
+  const useShell = opts.shell ?? process.platform === 'win32';
   return new Promise((resolve, reject) => {
-    const child = spawn(cmd, args, { stdio: 'inherit', shell: true, ...opts });
+    const child = spawn(cmd, args, {
+      stdio: 'inherit',
+      shell: useShell,
+      ...opts,
+    });
     child.on('exit', (code) => (code === 0 ? resolve() : reject(new Error(`${cmd} exit ${code}`))));
   });
+}
+
+function runGit(args, cwd) {
+  return run('git', args, { cwd, shell: false });
 }
 
 async function main() {
@@ -29,13 +38,13 @@ async function main() {
   console.log('== deploy: stage ==', stage);
   cpSync(join(process.cwd(), 'dist'), stage, { recursive: true });
 
-  await run('git', ['init'], { cwd: stage });
-  await run('git', ['add', '-A'], { cwd: stage });
-  await run('git', ['commit', '-m', 'Deploy Hero Neo site'], { cwd: stage });
-  await run('git', ['branch', '-M', 'gh-pages'], { cwd: stage });
-  await run('git', ['remote', 'add', 'origin', REPO], { cwd: stage });
+  await runGit(['init'], stage);
+  await runGit(['add', '-A'], stage);
+  await runGit(['commit', '-m', 'deploy: hero-neo site'], stage);
+  await runGit(['branch', '-M', 'gh-pages'], stage);
+  await runGit(['remote', 'add', 'origin', REPO], stage);
   console.log('== deploy: push gh-pages ==');
-  await run('git', ['push', '-f', 'origin', 'gh-pages'], { cwd: stage });
+  await runGit(['push', '-f', 'origin', 'gh-pages'], stage);
 
   rmSync(stage, { recursive: true, force: true });
   console.log(`== deploy: OK → ${SITE_URL}/ ==`);

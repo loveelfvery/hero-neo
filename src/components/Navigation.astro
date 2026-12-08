@@ -1,11 +1,16 @@
 ---
 import { navItems, site } from '../data/site';
+import { baseUrl, withBase } from '../utils/baseUrl';
 
-const base = import.meta.env.BASE_URL;
-const currentPath = Astro.url.pathname;
-const relativePath = currentPath.replace(base.slice(0, -1), '') || '/';
+const base = baseUrl();
+const root = base === '/' ? '' : base.replace(/\/$/, '');
+const relativePath =
+  root && Astro.url.pathname.startsWith(root)
+    ? Astro.url.pathname.slice(root.length) || '/'
+    : Astro.url.pathname;
 
-const hrefFor = (href: string) => (href === '/' ? base : `${base}${href.replace(/^\//, '')}`);
+const hrefFor = (href: string) =>
+  href === '/' ? base : withBase(href.replace(/^\//, ''));
 
 const isActive = (href: string) => {
   if (href === '/') return relativePath === '/' || relativePath === '';
@@ -20,7 +25,7 @@ const isActive = (href: string) => {
       <a href={base} class="logo">
         <img
           class="logo-avatar"
-          src={`${base}${site.avatar}`}
+          src={withBase(site.avatar)}
           alt=""
           width={28}
           height={28}

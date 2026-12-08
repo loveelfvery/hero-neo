@@ -9,9 +9,10 @@ interface Props {
   featured?: boolean | undefined;
 }
 
-const base = import.meta.env.BASE_URL;
+import { withBase } from '../utils/baseUrl';
+
 const { title, description, image, link, github, tags, featured } = Astro.props;
-const imageSrc = image?.startsWith('/') ? `${base}${image.slice(1)}` : image;
+const imageSrc = image?.startsWith('/') ? withBase(image.slice(1)) : image;
 ---
 
 <article class="project-card" class:list={{ featured }}>
