@@ -13,6 +13,8 @@ const routes = [
   { path: '/education/', must: '求学' },
   { path: '/work/', must: '工作' },
   { path: '/life/', must: '生活' },
+  { path: '/awards/', must: '奖项与证书' },
+  { path: '/creations/', must: '个人作品' },
   { path: '/blog/', must: '创作' },
   { path: '/projects/', must: '作品集' },
 ];

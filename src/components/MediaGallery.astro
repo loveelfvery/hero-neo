@@ -1,0 +1,86 @@
+---
+import { withBase } from '../utils/baseUrl';
+
+export type GalleryItem = {
+  id: string;
+  title: string;
+  image: string;
+  subtitle?: string;
+};
+
+interface Props {
+  items: GalleryItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul class="media-gallery">
+  {items.map((item) => (
+    <li class="media-card">
+      <a class="media-link" href={withBase(item.image)} target="_blank" rel="noopener noreferrer">
+        <img src={withBase(item.image)} alt={item.title} loading="lazy" decoding="async" />
+        <div class="media-caption">
+          <h3>{item.title}</h3>
+          {item.subtitle && <p>{item.subtitle}</p>}
+        </div>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .media-gallery {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .media-card {
+    margin: 0;
+  }
+
+  .media-link {
+    display: block;
+    border-radius: 0.85rem;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    background: var(--color-bg-card);
+    text-decoration: none;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .media-link:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+  }
+
+  .media-link img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+    background: #0a0f1a;
+  }
+
+  .media-caption {
+    padding: 0.85rem 1rem 1rem;
+  }
+
+  .media-caption h3 {
+    margin: 0;
+    font-size: 0.95rem;
+    font-family: var(--font-heading);
+    color: var(--color-text);
+    line-height: 1.35;
+  }
+
+  .media-caption p {
+    margin: 0.35rem 0 0;
+    font-size: 0.8rem;
+    color: var(--color-text-dim);
+  }
+</style>

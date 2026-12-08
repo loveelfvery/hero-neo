@@ -26,6 +26,7 @@
     "preview": "astro preview",
     "smoke": "node scripts/smoke-test.mjs",
     "deploy:pages": "node scripts/deploy-gh-pages.mjs",
+    "import:media": "node scripts/import-suggestions-media.mjs",
     "check": "astro check",
     "astro": "astro"
   },

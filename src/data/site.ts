@@ -30,15 +30,27 @@ export const navItems: NavItem[] = [
   { href: '/education/', label: '求学' },
   { href: '/work/', label: '工作' },
   { href: '/life/', label: '生活' },
+  { href: '/awards/', label: '荣誉' },
+  { href: '/creations/', label: '个人作品' },
   { href: '/blog/', label: '创作' },
-  { href: '/projects/', label: '作品' },
+  { href: '/projects/', label: '履职作品' },
 ];
 
 export const hero = {
   greeting: 'Hero Neo · 个人星际档案已接入',
   title: site.name,
-  subtitle: '公募基金 CIO · 金融云 · AI Coding 与核心业务系统 · 硕士 / 中共党员',
-  badges: ['金融云', 'LLM · RAG · Agent', '基金运营', 'PMP', 'CISP', '公募高管资格'],
+  subtitle: '公募基金 CIO · 金融云 · AI独立创作 · 硕士 · 中共党员',
+  badges: [
+    '金融云',
+    'LLM · RAG · Agent',
+    '金融科技',
+    'PMP',
+    'CISP',
+    '公募基金高管',
+    '中级经济师',
+    'DBA',
+    '社会工作师',
+  ],
   primaryCta: { href: '/journey/', label: '阅读生平' },
   secondaryCta: { href: '/projects/', label: '查看作品集' },
 };

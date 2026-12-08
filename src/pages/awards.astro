@@ -1,0 +1,43 @@
+---
+import StoryLayout from '../layouts/StoryLayout.astro';
+import MediaGallery from '../components/MediaGallery.astro';
+import { awardCategoryOrder, awards } from '../data/awards';
+import { site } from '../data/site';
+---
+
+<StoryLayout
+  title="奖项与证书"
+  subtitle="职业资格、荣誉与软件著作权（脱敏扫描件，点击可查看大图）"
+  description={`${site.name} — 奖项与证书`}
+>
+  {awardCategoryOrder.map((category) => {
+    const items = awards.filter((a) => a.category === category);
+    if (items.length === 0) return null;
+    return (
+      <section class="award-section">
+        <h2 class="award-heading">{category}</h2>
+        <MediaGallery
+          items={items.map((a) => ({
+            id: a.id,
+            title: a.title,
+            image: a.image,
+            subtitle: category,
+          }))}
+        />
+      </section>
+    );
+  })}
+</StoryLayout>
+
+<style>
+  .award-section {
+    margin-bottom: 2.75rem;
+  }
+
+  .award-heading {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    color: var(--color-primary);
+    margin: 0 0 1rem;
+  }
+</style>
