@@ -4,7 +4,7 @@
 
 **https://loveelfvery.github.io/hero-neo/**
 
-推送 `main` 后由 [.github/workflows/deploy-pages.yml](./.github/workflows/deploy-pages.yml) 自动构建发布。若刚推送完请等 1～2 分钟再打开。
+更新内容后在本机执行 **`npm run deploy:pages`**（构建并推到 `gh-pages` 分支），约 1～2 分钟后刷新即可看到新版本。
 
 可选：后续仍可改用 Cloudflare Pages（自定义域名更方便），见下文第三节。
 

@@ -1,4 +1,6 @@
-# 鑫脉星际档案
+# Hero Neo 个人站（刘远新）
+
+**对外访问**：https://loveelfvery.github.io/hero-neo/
 
 独立于 [AIHOTAG](../AIHOTAG) 的个人站点仓库，基于 [galaxy-theme-portfolio](https://github.com/FrankWkd-Plus/galaxy-theme-portfolio)（GPL-3.0）定制。
 

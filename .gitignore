@@ -53,6 +53,7 @@ yarn-error.log
 
 # 编译/分发产物
 dist/
+.deploy-gh-pages/
 out/
 .next/
 .nuxt/

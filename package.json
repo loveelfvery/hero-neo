@@ -2,7 +2,7 @@
   "name": "xinmai-personal-galaxy",
   "type": "module",
   "version": "0.1.0",
-  "description": "鑫脉星际档案 — Galaxy 底座科幻风个人站（生平 / 求学 / 工作 / 生活 / 创作 / 作品）",
+  "description": "Hero Neo 个人星际档案 — 生平 / 求学 / 工作 / 生活 / 创作 / 作品",
   "keywords": [
     "astro",
     "theme",
@@ -16,15 +16,16 @@
   "license": "GPL-3.0-or-later",
   "repository": {
     "type": "git",
-    "url": "https://github.com/kpab/astro-darkness"
+    "url": "https://github.com/loveelfvery/hero-neo.git"
   },
-  "homepage": "https://ai-work-team-demo.pages.dev",
+  "homepage": "https://loveelfvery.github.io/hero-neo/",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
     "smoke": "node scripts/smoke-test.mjs",
+    "deploy:pages": "node scripts/deploy-gh-pages.mjs",
     "check": "astro check",
     "astro": "astro"
   },
