@@ -3,31 +3,21 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navigation from '../components/Navigation.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import { site } from '../data/site';
 
 const allProjects = await getCollection('projects');
 const featuredProjects = allProjects.filter(p => p.data.featured);
 const otherProjects = allProjects.filter(p => !p.data.featured);
 ---
 
-<BaseLayout
-  title="Projects - Outwardly Verse"
-  description="Redirecting to Outwardly Verse Projects on GitHub..."
->
-  <head>
-    <meta http-equiv="refresh" content="0;url=https://github.com/FrankWkd-Plus?tab=repositories" />
-    <script is:inline>
-      window.location.href = "https://github.com/FrankWkd-Plus?tab=repositories";
-    </script>
-  </head>
+<BaseLayout title={`作品集 — ${site.name}`} description="公募基金科技、数据平台与开源 side project">
   <Navigation />
 
   <main class="projects-page">
     <div class="container">
       <header class="projects-header">
-        <h1 class="page-title">Projects</h1>
-        <p class="page-subtitle">
-          A collection of dark-themed experiments and web projects
-        </p>
+        <h1 class="page-title">作品集</h1>
+        <p class="page-subtitle">履职中的代表性系统建设与个人开源（详见各条目说明）。</p>
       </header>
 
       {featuredProjects.length > 0 && (

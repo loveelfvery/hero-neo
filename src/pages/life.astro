@@ -1,0 +1,12 @@
+---
+import StoryLayout from '../layouts/StoryLayout.astro';
+import Timeline from '../components/Timeline.astro';
+import { categoryMeta, eventsForPage } from '../data/timeline';
+import { site } from '../data/site';
+
+const meta = categoryMeta.life;
+---
+
+<StoryLayout title={meta.title} subtitle={meta.subtitle} description={`${site.name} — 生活`}>
+  <Timeline events={eventsForPage('life')} />
+</StoryLayout>

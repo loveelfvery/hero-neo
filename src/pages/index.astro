@@ -2,9 +2,10 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navigation from '../components/Navigation.astro';
 import Hero from '../components/Hero.astro';
+import { site } from '../data/site';
 ---
 
-<BaseLayout title="Outwardly Verse - Web Developer & Creative Explorer">
+<BaseLayout title={`${site.name} — ${site.tagline}`} description={site.description}>
   <div class="home-container">
     <Navigation />
     <Hero />

@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Navigation from '../../components/Navigation.astro';
 import BlogCard from '../../components/BlogCard.astro';
+import { site } from '../../data/site';
 
 const allBlogPosts = await getCollection('blog');
 const sortedPosts = allBlogPosts.sort((a, b) =>
@@ -10,24 +11,15 @@ const sortedPosts = allBlogPosts.sort((a, b) =>
 );
 ---
 
-<BaseLayout
-  title="Blog - Outwardly Verse"
-  description="Redirecting to Outwardly Verse Blog..."
->
-  <head>
-    <meta http-equiv="refresh" content="0;url=https://blog.frankwkd2026.dpdns.org/" />
-    <script is:inline>
-      window.location.href = "https://blog.frankwkd2026.dpdns.org/";
-    </script>
-  </head>
+<BaseLayout title={`创作 — ${site.name}`} description="随笔、资管科技与可视化思考">
   <Navigation />
 
   <main class="blog-page">
     <div class="container">
       <header class="blog-header">
-        <h1 class="page-title">Blog</h1>
+        <h1 class="page-title">创作</h1>
         <p class="page-subtitle">
-          Exploring the depths of web development, animations, and dark design
+          文章存放在 Markdown，与页面皮肤解耦
         </p>
       </header>
 

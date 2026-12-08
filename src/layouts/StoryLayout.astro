@@ -1,0 +1,65 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Navigation from '../components/Navigation.astro';
+
+interface Props {
+  title: string;
+  subtitle?: string;
+  description?: string;
+}
+
+const { title, subtitle, description } = Astro.props;
+---
+
+<BaseLayout title={title} description={description ?? subtitle}>
+  <Navigation />
+  <main class="story-page">
+    <div class="container">
+      <header class="story-header">
+        <p class="story-kicker">星际档案 · 编年体</p>
+        <h1 class="story-title">{title}</h1>
+        {subtitle && <p class="story-subtitle">{subtitle}</p>}
+      </header>
+      <slot />
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .story-page {
+    padding: calc(var(--nav-height) + 2rem) 1.25rem 4rem;
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .story-header {
+    margin-bottom: 2.5rem;
+    text-align: center;
+  }
+
+  .story-kicker {
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    color: var(--color-primary);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .story-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    margin: 0 0 0.75rem;
+  }
+
+  .story-subtitle {
+    color: var(--color-text-dim);
+    font-size: 1.05rem;
+    line-height: 1.6;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+</style>

@@ -1,8 +1,8 @@
 {
-  "name": "astro-darkness",
+  "name": "xinmai-personal-galaxy",
   "type": "module",
-  "version": "1.1.0",
-  "description": "A dark-themed Astro portfolio/blog template with Three.js particles and modern animations",
+  "version": "0.1.0",
+  "description": "鑫脉星际档案 — Galaxy 底座科幻风个人站（生平 / 求学 / 工作 / 生活 / 创作 / 作品）",
   "keywords": [
     "astro",
     "theme",
@@ -24,6 +24,8 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "smoke": "node scripts/smoke-test.mjs",
+    "check": "astro check",
     "astro": "astro"
   },
   "dependencies": {

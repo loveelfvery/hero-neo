@@ -1,39 +1,51 @@
 ---
-// Hero section - Clean, professional design
+import { hero, site } from '../data/site';
+
 const base = import.meta.env.BASE_URL;
+const avatarSrc = `${base}${site.avatar}`;
 ---
 
 <section class="hero">
   <div class="hero-content">
-    <div class="greeting">Hello, I'm</div>
+    <div class="hero-avatar-wrap" aria-hidden="false">
+      <img
+        class="hero-avatar"
+        src={avatarSrc}
+        alt={site.avatarAlt}
+        width={128}
+        height={128}
+        loading="eager"
+        decoding="async"
+      />
+      <span class="hero-avatar-ring" aria-hidden="true" />
+    </div>
+    <div class="greeting">{hero.greeting}</div>
     <h1 class="hero-title">
-      <span class="title-text">Outwardly Verse</span>
+      <span class="title-text">{hero.title}</span>
     </h1>
-    <p class="hero-subtitle">Web Developer & Creative Explorer</p>
+    <p class="hero-subtitle">{hero.subtitle}</p>
     <div class="hero-buttons">
-      <a href={`${base}about/`} class="btn btn-primary">
-        <span>About Me</span>
+      <a href={`${base}${hero.primaryCta.href.replace(/^\//, '')}`} class="btn btn-primary">
+        <span>{hero.primaryCta.label}</span>
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <line x1="5" y1="12" x2="19" y2="12"></line>
           <polyline points="12 5 19 12 12 19"></polyline>
         </svg>
       </a>
-      <a href="https://blog.frankwkd2026.dpdns.org/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-        <span>Read Blog</span>
-        <svg class="external-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-          <polyline points="15 3 21 3 21 9"></polyline>
-          <line x1="10" y1="14" x2="21" y2="3"></line>
+      <a href={`${base}${hero.secondaryCta.href.replace(/^\//, '')}`} class="btn btn-secondary">
+        <span>{hero.secondaryCta.label}</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
         </svg>
       </a>
     </div>
 
     <!-- Tech stack badges -->
     <div class="tech-stack">
-      <span class="tech-badge">C++</span>
-      <span class="tech-badge">JavaScript</span>
-      <span class="tech-badge">Rust</span>
-      <span class="tech-badge">Python</span>
+      {hero.badges.map((b) => (
+        <span class="tech-badge">{b}</span>
+      ))}
     </div>
   </div>
 
@@ -61,6 +73,40 @@ const base = import.meta.env.BASE_URL;
     z-index: 10;
     max-width: 800px;
     animation: fadeInUp 0.8s ease-out;
+  }
+
+  .hero-avatar-wrap {
+    position: relative;
+    width: 7.5rem;
+    height: 7.5rem;
+    margin: 0 auto 1.25rem;
+  }
+
+  .hero-avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(56, 189, 248, 0.45);
+    box-shadow:
+      0 0 0 1px rgba(168, 85, 247, 0.35),
+      0 0 32px rgba(56, 189, 248, 0.25);
+    background: #050508;
+  }
+
+  .hero-avatar-ring {
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 1px dashed rgba(236, 72, 153, 0.45);
+    animation: avatarSpin 18s linear infinite;
+    pointer-events: none;
+  }
+
+  @keyframes avatarSpin {
+    to {
+      transform: rotate(360deg);
+    }
   }
 
   .greeting {
@@ -302,6 +348,9 @@ const base = import.meta.env.BASE_URL;
 
   /* Respect reduced motion */
   @media (prefers-reduced-motion: reduce) {
+    .hero-avatar-ring {
+      animation: none;
+    }
     .title-text {
       animation: none;
     }
