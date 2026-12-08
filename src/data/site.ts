@@ -6,7 +6,7 @@ export const site = {
   tagline: '十八年公募资管科技 · 从筹建到规模化 · 金融云与 AI 落地',
   description:
     '公募基金 CIO，长期从事基金科技、运营与互联网金融建设；擅长金融云、大数据、LLM/RAG/Agent 与强合规下的精益交付。个人站点 Hero Neo 归档生平、作品与创作。',
-  url: 'https://example.pages.dev',
+  url: 'https://loveelfvery.github.io/hero-neo',
   locale: 'zh-CN',
   github: 'https://github.com/loveelfvery',
   email: '122716306@qq.com',

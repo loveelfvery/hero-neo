@@ -1,4 +1,16 @@
-# Hero Neo 个人站 · GitHub `origin` + Cloudflare Pages
+# Hero Neo 个人站 · 上线与托管
+
+## 当前线上地址（GitHub Pages）
+
+**https://loveelfvery.github.io/hero-neo/**
+
+推送 `main` 后由 [.github/workflows/deploy-pages.yml](./.github/workflows/deploy-pages.yml) 自动构建发布。若刚推送完请等 1～2 分钟再打开。
+
+可选：后续仍可改用 Cloudflare Pages（自定义域名更方便），见下文第三节。
+
+---
+
+# GitHub `origin` + Cloudflare Pages（备选）
 
 仓库约定：
 
