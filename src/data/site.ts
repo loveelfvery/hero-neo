@@ -52,5 +52,5 @@ export const hero = {
     '社会工作师',
   ],
   primaryCta: { href: '/journey/', label: '阅读生平' },
-  secondaryCta: { href: '/projects/', label: '查看作品集' },
+  secondaryCta: { href: '/creations/', label: '查看作品集' },
 };
