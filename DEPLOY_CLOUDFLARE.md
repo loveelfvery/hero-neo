@@ -11,39 +11,34 @@
 
 ---
 
-## 一、创建 GitHub 仓库（首次）
+## 一、GitHub 仓库（已完成）
 
-1. 浏览器打开 [GitHub → New repository](https://github.com/new)
-2. **Owner**: `loveelfvery`
-3. **Repository name**: `hero-neo`（与 `src/data/site.ts` 里 `originRepo` 一致）
-4. **Public**（Cloudflare 免费版连公开库最省事）
-5. **不要**勾选「Add a README」（本地已有代码）
-6. 创建仓库
+- 仓库：<https://github.com/loveelfvery/hero-neo>
+- 分支：`main` 已推送（`origin` 跟踪 `loveelfvery/hero-neo`）
+- 本机已安装 **GitHub CLI**（`winget install GitHub.cli`），账号 `loveelfvery` 已登录
+
+若需在其他机器克隆：
+
+```powershell
+git clone https://github.com/loveelfvery/hero-neo.git
+cd hero-neo
+git remote add upstream https://github.com/FrankWkd-Plus/galaxy-theme-portfolio.git
+```
 
 ---
 
-## 二、配置 git `origin` 并首次推送
+## 二、本机 `origin` 与后续推送
 
 在 PowerShell：
 
 ```powershell
 cd d:\workbuddywork\personal-site
-
-# 若尚未添加 origin（已存在则跳过或先 git remote remove origin）
-git remote add origin https://github.com/loveelfvery/hero-neo.git
-
-git remote -v
-# 应看到 origin → hero-neo，upstream → galaxy-theme-portfolio
-
-# 提交当前定制（按需调整说明）
 git add -A
-git status
-git commit -m "Hero Neo 个人站：简历内容、头像占位与部署说明"
-
-git push -u origin main
+git commit -m "更新内容"
+git push origin main
 ```
 
-若 `main` 在远端不存在，上述 `-u origin main` 会创建分支。
+若推送报 `did not receive expected object`，先 `git fetch upstream` 再 `git push origin main`。
 
 **同步上游主题（可选，偶尔做一次）：**
 
