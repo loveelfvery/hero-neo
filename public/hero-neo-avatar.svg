@@ -13,7 +13,7 @@
       <stop offset="0.5" stop-color="#C084FC"/>
       <stop offset="1" stop-color="#F9A8D4"/>
     </linearGradient>
-    <linearGradient id="gBeam" gradientUnits="userSpaceOnUse" x1="128" y1="186" x2="128" y2="20">
+    <linearGradient id="gBeam" gradientUnits="userSpaceOnUse" x1="128" y1="186" x2="128" y2="22">
       <stop offset="0" stop-color="#F59E0B"/>
       <stop offset="0.42" stop-color="#FBBF24"/>
       <stop offset="0.78" stop-color="#FCD34D"/>
@@ -58,15 +58,14 @@
     <line x1="92.1" y1="29.3" x2="86.6" y2="14.3"/>
   </g>
 
-  <!-- 0：主环（亮色渐变，无深蓝） -->
+  <!-- 0：主环 -->
   <circle cx="128" cy="128" r="96" fill="none" stroke="url(#gRing)" stroke-width="8" filter="url(#fSoft)"/>
   <circle cx="128" cy="128" r="96" fill="none" stroke="#FFFFFF" stroke-width="2.2" opacity="0.65"/>
-  <circle cx="128" cy="128" r="106" fill="none" stroke="url(#gRing)" stroke-width="2.3" stroke-dasharray="9 13" opacity="0.6"/>
 
   <!-- 金色光柱 -->
-  <line x1="128" y1="186" x2="128" y2="20" stroke="#FBBF24" stroke-width="30" opacity="0.32" filter="url(#fBeam)"/>
-  <line x1="128" y1="186" x2="128" y2="20" stroke="url(#gBeam)" stroke-width="15"/>
-  <line x1="128" y1="186" x2="128" y2="20" stroke="#FFFBEB" stroke-width="4" opacity="0.7"/>
+  <line x1="128" y1="186" x2="128" y2="24" stroke="#FBBF24" stroke-width="30" opacity="0.32" filter="url(#fBeam)"/>
+  <line x1="128" y1="186" x2="128" y2="24" stroke="url(#gBeam)" stroke-width="15"/>
+  <line x1="128" y1="186" x2="128" y2="24" stroke="#FFFBEB" stroke-width="4" opacity="0.7"/>
 
   <!-- HN 连体字 -->
   <g stroke="url(#gHN)" stroke-width="14" stroke-linecap="butt" fill="none" filter="url(#fSoft)">
@@ -76,13 +75,11 @@
     <path d="M182 72 V186"/>
   </g>
 
-  <!-- 顶端光线 -->
+  <!-- 顶端光线：全部落在画布内，不再出边 -->
   <g stroke="#FEF3C7" stroke-width="4.5" stroke-linecap="round" opacity="0.95">
-    <line x1="147" y1="20" x2="172" y2="20"/>
-    <line x1="109" y1="20" x2="84" y2="20"/>
-    <line x1="141" y1="34" x2="158" y2="51"/>
-    <line x1="115" y1="34" x2="98" y2="51"/>
-    <line x1="141" y1="6" x2="156" y2="-9"/>
-    <line x1="115" y1="6" x2="100" y2="-9"/>
+    <line x1="140" y1="24" x2="155" y2="24"/>
+    <line x1="116" y1="24" x2="101" y2="24"/>
+    <line x1="135" y1="17" x2="143" y2="9"/>
+    <line x1="121" y1="17" x2="113" y2="9"/>
   </g>
 </svg>
