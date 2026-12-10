@@ -139,11 +139,27 @@ declare module 'astro:content' {
   rendered?: RenderedContent;
   filePath?: string;
 }>;
+"blogEn": Record<string, {
+  id: string;
+  body?: string;
+  collection: "blogEn";
+  data: InferEntrySchema<"blogEn">;
+  rendered?: RenderedContent;
+  filePath?: string;
+}>;
 "projects": Record<string, {
   id: string;
   body?: string;
   collection: "projects";
   data: InferEntrySchema<"projects">;
+  rendered?: RenderedContent;
+  filePath?: string;
+}>;
+"projectsEn": Record<string, {
+  id: string;
+  body?: string;
+  collection: "projectsEn";
+  data: InferEntrySchema<"projectsEn">;
   rendered?: RenderedContent;
   filePath?: string;
 }>;

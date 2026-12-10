@@ -1,6 +1,17 @@
 ---
-import { navItems, site } from '../data/site';
+import {
+  getI18n,
+  hrefForLocale,
+  localeFromPath,
+  stripLocaleFromPath,
+  switchLocaleHref,
+} from '../i18n';
+import type { Locale } from '../i18n';
 import { baseUrl, withBase } from '../utils/baseUrl';
+
+interface Props {
+  locale?: Locale;
+}
 
 const base = baseUrl();
 const root = base === '/' ? '' : base.replace(/\/$/, '');
@@ -9,31 +20,39 @@ const relativePath =
     ? Astro.url.pathname.slice(root.length) || '/'
     : Astro.url.pathname;
 
-const hrefFor = (href: string) =>
-  href === '/' ? base : withBase(href.replace(/^\//, ''));
+const locale = Astro.props.locale ?? localeFromPath(relativePath);
+const t = getI18n(locale);
+
+const pathBare = stripLocaleFromPath(relativePath);
+
+const hrefFor = (href: string) => hrefForLocale(href, locale);
 
 const isActive = (href: string) => {
-  if (href === '/') return relativePath === '/' || relativePath === '';
-  const needle = href.replace(/\/$/, '');
-  return relativePath.replace(/\/$/, '').startsWith(needle);
+  const needle = href.replace(/\/$/, '') || '/';
+  const current = pathBare.replace(/\/$/, '') || '/';
+  if (needle === '/') return current === '/';
+  return current === needle || current.startsWith(`${needle}/`);
 };
+
+const langSwitchHref = switchLocaleHref(relativePath, t.lang.other);
+const homeHref = hrefForLocale('/', locale);
 ---
 
 <nav class="nav">
   <div class="nav-container">
     <div class="nav-left">
-      <a href={base} class="logo">
+      <a href={homeHref} class="logo">
         <img
           class="logo-avatar"
-          src={withBase(site.avatar)}
+          src={withBase(t.site.avatar)}
           alt=""
           width={28}
           height={28}
           decoding="async"
         />
-        <span>{site.name}</span>
+        <span>{locale === 'en' ? t.site.name : t.site.name}</span>
       </a>
-      <a href={site.github} target="_blank" rel="noopener noreferrer" class="github-link" aria-label="GitHub Profile">
+      <a href={t.site.github} target="_blank" rel="noopener noreferrer" class="github-link" aria-label="GitHub Profile">
         <svg class="github-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
           <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
         </svg>
@@ -41,7 +60,7 @@ const isActive = (href: string) => {
     </div>
 
     <div class="nav-links">
-      {navItems.map((item) => (
+      {t.navItems.map((item) => (
         <a
           href={hrefFor(item.href)}
           class:list={['nav-link', { active: isActive(item.href) }]}
@@ -51,7 +70,10 @@ const isActive = (href: string) => {
         </a>
       ))}
 
-      <!-- 🧪 Solid Labs Icon Theme Switcher (No border, no background) -->
+      <a class="lang-switch" href={langSwitchHref} aria-label={t.lang.switchAria}>
+        {t.lang.switchLabel}
+      </a>
+
       <div class="theme-switcher-wrapper">
         <button class="theme-btn" id="theme-btn" aria-label="Toggle Theme Presets">
           <svg class="flask-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
@@ -79,7 +101,6 @@ const isActive = (href: string) => {
       </div>
     </div>
 
-    <!-- Mobile menu button -->
     <button class="mobile-menu-btn" aria-label="Toggle menu" id="mobile-menu-btn">
       <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -90,10 +111,9 @@ const isActive = (href: string) => {
   </div>
 </nav>
 
-<!-- Mobile menu overlay -->
 <div class="mobile-menu" id="mobile-menu">
   <div class="mobile-menu-content">
-    {navItems.map((item) => (
+    {t.navItems.map((item) => (
       <a
         href={hrefFor(item.href)}
         class:list={['mobile-nav-link', { active: isActive(item.href) }]}
@@ -102,14 +122,16 @@ const isActive = (href: string) => {
         <span>{item.label}</span>
       </a>
     ))}
-    <a href={site.github} target="_blank" rel="noopener noreferrer" class="mobile-nav-link mobile-external">
+    <a href={langSwitchHref} class="mobile-nav-link mobile-lang">
+      <span>{t.lang.switchLabel}</span>
+    </a>
+    <a href={t.site.github} target="_blank" rel="noopener noreferrer" class="mobile-nav-link mobile-external">
       <span>GitHub</span>
       <svg class="github-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
         <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
       </svg>
     </a>
 
-    <!-- Mobile theme switcher grid -->
     <div class="mobile-theme-grid">
       <button class="mobile-theme-item" data-theme-val="default">Default</button>
       <button class="mobile-theme-item" data-theme-val="cyberpunk">Cyberpunk</button>
@@ -127,32 +149,24 @@ const isActive = (href: string) => {
     right: 1rem;
     z-index: 1000;
     padding: 0.9rem 1.5rem;
-    
-    /* iOS Liquid Glassmorphic Aesthetic */
     background: rgba(255, 255, 255, 0.045);
     backdrop-filter: blur(24px) saturate(200%);
     -webkit-backdrop-filter: blur(24px) saturate(200%);
     border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: 1.25rem;
-    box-shadow: 
+    box-shadow:
       inset 0 1px 1px 0 rgba(255, 255, 255, 0.3),
       inset 0 -1px 1px 0 rgba(0, 0, 0, 0.25),
       0 16px 40px rgba(0, 0, 0, 0.5);
     animation: slideDown 0.5s ease-out;
   }
 
-  /* 液态玻璃折射高光层 */
   .nav::before {
     content: '';
     position: absolute;
     inset: 0;
     border-radius: 1.25rem;
-    background: linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.18) 0%,
-      rgba(255, 255, 255, 0.03) 40%,
-      transparent 100%
-    );
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.03) 40%, transparent 100%);
     pointer-events: none;
   }
 
@@ -211,21 +225,20 @@ const isActive = (href: string) => {
 
   .nav-links {
     display: flex;
-    gap: 1.5rem;
+    gap: 1.1rem;
     align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-end;
   }
 
   .nav-link {
     color: var(--color-text-dim);
     text-decoration: none;
     font-weight: 500;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     position: relative;
     transition: color 0.2s ease;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
+    white-space: nowrap;
   }
 
   .nav-link::after {
@@ -252,18 +265,26 @@ const isActive = (href: string) => {
     color: var(--color-primary);
   }
 
-  .external-icon {
-    opacity: 0.7;
-    transition: transform 0.2s ease, opacity 0.2s ease;
+  .lang-switch {
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--color-primary);
+    text-decoration: none;
+    padding: 0.35rem 0.65rem;
+    border: 1px solid rgba(59, 130, 246, 0.45);
+    border-radius: 999px;
+    transition:
+      background 0.2s ease,
+      color 0.2s ease;
   }
 
-  .nav-link:hover .external-icon,
-  .mobile-external:hover .external-icon {
-    opacity: 1;
-    transform: translate(2px, -2px);
+  .lang-switch:hover {
+    background: rgba(59, 130, 246, 0.15);
+    color: var(--color-text);
   }
 
-  /* Solid Labs Icon Theme Switcher (Simplified: No border, no background) */
   .theme-switcher-wrapper {
     position: relative;
     display: inline-flex;
@@ -339,10 +360,18 @@ const isActive = (href: string) => {
     display: inline-block;
   }
 
-  .dot-default { background: linear-gradient(135deg, #3B82F6, #8B5CF6); }
-  .dot-cyberpunk { background: linear-gradient(135deg, #10B981, #06B6D4); }
-  .dot-aurora { background: linear-gradient(135deg, #A855F7, #38BDF8); }
-  .dot-amber { background: linear-gradient(135deg, #F59E0B, #EF4444); }
+  .dot-default {
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  }
+  .dot-cyberpunk {
+    background: linear-gradient(135deg, #10b981, #06b6d4);
+  }
+  .dot-aurora {
+    background: linear-gradient(135deg, #a855f7, #38bdf8);
+  }
+  .dot-amber {
+    background: linear-gradient(135deg, #f59e0b, #ef4444);
+  }
 
   .mobile-theme-grid {
     display: flex;
@@ -371,18 +400,10 @@ const isActive = (href: string) => {
     padding: 0.5rem;
   }
 
-  .mobile-menu-btn .icon {
-    width: 24px;
-    height: 24px;
-  }
-
   .mobile-menu {
     display: none;
     position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    inset: 0;
     background: rgba(3, 7, 18, 0.98);
     z-index: 999;
     opacity: 0;
@@ -419,6 +440,11 @@ const isActive = (href: string) => {
     gap: 0.5rem;
   }
 
+  .mobile-lang {
+    font-size: 1.25rem;
+    color: var(--color-primary);
+  }
+
   .mobile-nav-link:hover,
   .mobile-nav-link.active {
     color: var(--color-primary);
@@ -432,6 +458,15 @@ const isActive = (href: string) => {
     to {
       transform: translateY(0);
       opacity: 1;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    .nav-link {
+      font-size: 0.82rem;
+    }
+    .nav-links {
+      gap: 0.75rem;
     }
   }
 
@@ -480,7 +515,7 @@ const isActive = (href: string) => {
       window.dispatchEvent(new CustomEvent('theme-change', { detail: val }));
     };
 
-    themeOptions.forEach(opt => {
+    themeOptions.forEach((opt) => {
       opt.addEventListener('click', () => {
         const val = opt.getAttribute('data-theme-val');
         if (val) applyTheme(val);
@@ -499,8 +534,7 @@ const isActive = (href: string) => {
         mobileMenu.classList.toggle('open');
       });
 
-      const mobileLinks = mobileMenu.querySelectorAll('.mobile-nav-link');
-      mobileLinks.forEach(link => {
+      mobileMenu.querySelectorAll('.mobile-nav-link').forEach((link) => {
         link.addEventListener('click', () => {
           mobileMenu.classList.remove('open');
         });

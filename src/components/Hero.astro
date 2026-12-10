@@ -1,7 +1,14 @@
 ---
-import { hero, site } from '../data/site';
+import { getI18n, hrefForLocale } from '../i18n';
+import type { Locale } from '../i18n';
 import { withBase } from '../utils/baseUrl';
 
+interface Props {
+  locale?: Locale;
+}
+
+const locale = Astro.props.locale ?? 'zh';
+const { hero, site } = getI18n(locale);
 const avatarSrc = withBase(site.avatar);
 ---
 
@@ -26,14 +33,14 @@ const avatarSrc = withBase(site.avatar);
     <p class="hero-subtitle">{hero.subtitle}</p>
     {hero.lead && <p class="hero-description">{hero.lead}</p>}
     <div class="hero-buttons">
-      <a href={withBase(hero.primaryCta.href.replace(/^\//, ''))} class="btn btn-primary">
+      <a href={hrefForLocale(hero.primaryCta.href, locale)} class="btn btn-primary">
         <span>{hero.primaryCta.label}</span>
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <line x1="5" y1="12" x2="19" y2="12"></line>
           <polyline points="12 5 19 12 12 19"></polyline>
         </svg>
       </a>
-      <a href={withBase(hero.secondaryCta.href.replace(/^\//, ''))} class="btn btn-secondary">
+      <a href={hrefForLocale(hero.secondaryCta.href, locale)} class="btn btn-secondary">
         <span>{hero.secondaryCta.label}</span>
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <line x1="5" y1="12" x2="19" y2="12"></line>

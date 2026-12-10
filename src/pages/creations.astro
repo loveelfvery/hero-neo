@@ -3,29 +3,29 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Navigation from '../components/Navigation.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import MediaGallery from '../components/MediaGallery.astro';
-import { personalWorks, workCategoryOrder } from '../data/personalWorks';
-import { site } from '../data/site';
+import { getI18n } from '../i18n';
 
-const featured = personalWorks.filter((w) => w.featured);
+const locale = 'zh';
+const t = getI18n(locale);
+const p = t.pages.creations;
+const featured = t.personalWorks.filter((w) => w.featured);
 ---
 
-<BaseLayout title={`个人作品 — ${site.name}`} description="微信创作、自有服务实验与公司科技落地">
-  <Navigation />
+<BaseLayout locale={locale} title={`${p.title} — ${t.site.name}`} description={p.description}>
+  <Navigation locale={locale} />
 
   <main class="creations-page">
     <div class="container">
       <header class="page-header">
-        <p class="page-kicker">创作归档 · 可扫码体验</p>
-        <h1 class="page-title">个人作品</h1>
-        <p class="page-subtitle">
-          摘自个人作品集：微信侧 AI 创作与小游戏、内部实验项目，以及任职期间取得软著的公司科技系统（详情见「履职作品」）。
-        </p>
+        <p class="page-kicker">{p.kicker}</p>
+        <h1 class="page-title">{p.title}</h1>
+        <p class="page-subtitle">{p.subtitle}</p>
       </header>
 
       {featured.length > 0 && (
         <section class="section qr-section">
-          <h2 class="section-title">微信 · 扫码体验</h2>
-          <p class="section-lead">使用微信扫一扫识别下图；点击卡片可查看原图。</p>
+          <h2 class="section-title">{p.wechatTitle}</h2>
+          <p class="section-lead">{p.wechatLead}</p>
           <MediaGallery
             variant="qrcode"
             items={featured.map((w) => ({
@@ -38,8 +38,8 @@ const featured = personalWorks.filter((w) => w.featured);
         </section>
       )}
 
-      {workCategoryOrder.map((category) => {
-        const rows = personalWorks.filter((w) => w.category === category && !w.featured);
+      {t.workCategoryOrder.map((category) => {
+        const rows = t.personalWorks.filter((w) => w.category === category && !w.featured);
         if (rows.length === 0) return null;
         return (
           <section class="section">

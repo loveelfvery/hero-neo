@@ -17,6 +17,10 @@ const routes = [
   { path: '/creations/', must: '个人作品' },
   { path: '/blog/', must: '创作' },
   { path: '/projects/', must: '作品集' },
+  { path: '/en/', must: 'Yuanxin Liu' },
+  { path: '/en/journey/', must: 'Life archive' },
+  { path: '/en/work/', must: 'Core strengths' },
+  { path: '/en/creations/', must: 'Personal Creations' },
 ];
 
 function run(cmd, args, opts = {}) {

@@ -2,26 +2,26 @@
 import StoryLayout from '../layouts/StoryLayout.astro';
 import Timeline from '../components/Timeline.astro';
 import HighlightStats from '../components/HighlightStats.astro';
-import { careerStats, coreCapabilities } from '../data/highlights';
-import { categoryMeta, eventsForPage } from '../data/timeline';
-import { site } from '../data/site';
+import { eventsForPage, getI18n } from '../i18n';
 
-const meta = categoryMeta.work;
+const locale = 'zh';
+const t = getI18n(locale);
+const meta = t.categoryMeta.work;
 ---
 
-<StoryLayout title={meta.title} subtitle={meta.subtitle} description={`${site.name} — 工作`}>
-  <HighlightStats items={careerStats} />
+<StoryLayout locale={locale} title={meta.title} subtitle={meta.subtitle} description={`${t.site.name} — ${meta.title}`}>
+  <HighlightStats items={t.careerStats} />
 
   <section class="capabilities">
-    <h2 class="capabilities-title">核心能力</h2>
+    <h2 class="capabilities-title">{t.pages.work.capabilitiesTitle}</h2>
     <ul>
-      {coreCapabilities.map((line) => (
+      {t.coreCapabilities.map((line) => (
         <li>{line}</li>
       ))}
     </ul>
   </section>
 
-  <Timeline events={eventsForPage('work')} />
+  <Timeline events={eventsForPage(locale, 'work')} />
 </StoryLayout>
 
 <style>

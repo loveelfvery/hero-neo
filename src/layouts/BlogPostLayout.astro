@@ -8,26 +8,29 @@ interface Props {
   pubDate: Date;
   updatedDate?: Date | undefined;
   tags?: string[] | undefined;
+  locale?: 'zh' | 'en';
 }
 
 import { withBase } from '../utils/baseUrl';
-const { title, description, pubDate, updatedDate, tags } = Astro.props;
+const { title, description, pubDate, updatedDate, tags, locale = 'zh' } = Astro.props;
 
-const formattedPubDate = pubDate.toLocaleDateString('en-US', {
+const dateLocale = locale === 'en' ? 'en-US' : 'zh-CN';
+
+const formattedPubDate = pubDate.toLocaleDateString(dateLocale, {
   year: 'numeric',
   month: 'long',
   day: 'numeric',
 });
 
-const formattedUpdatedDate = updatedDate?.toLocaleDateString('en-US', {
+const formattedUpdatedDate = updatedDate?.toLocaleDateString(dateLocale, {
   year: 'numeric',
   month: 'long',
   day: 'numeric',
 });
 ---
 
-<BaseLayout title={`${title} - Darkness`} description={description}>
-  <Navigation />
+<BaseLayout locale={locale} title={`${title} — Hero Neo`} description={description}>
+  <Navigation locale={locale} />
 
   <article class="blog-post">
     <div class="container">

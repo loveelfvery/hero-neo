@@ -1,17 +1,16 @@
 ---
 import StoryLayout from '../layouts/StoryLayout.astro';
 import MediaGallery from '../components/MediaGallery.astro';
-import { awardCategoryOrder, awards } from '../data/awards';
-import { site } from '../data/site';
+import { getI18n } from '../i18n';
+
+const locale = 'zh';
+const t = getI18n(locale);
+const p = t.pages.awards;
 ---
 
-<StoryLayout
-  title="奖项与证书"
-  subtitle="职业资格、荣誉与软件著作权（脱敏扫描件，点击可查看大图）"
-  description={`${site.name} — 奖项与证书`}
->
-  {awardCategoryOrder.map((category) => {
-    const items = awards.filter((a) => a.category === category);
+<StoryLayout locale={locale} title={p.title} subtitle={p.subtitle} description={p.description}>
+  {t.awardCategoryOrder.map((category) => {
+    const items = t.awards.filter((a) => a.category === category);
     if (items.length === 0) return null;
     return (
       <section class="award-section">

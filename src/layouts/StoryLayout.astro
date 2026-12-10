@@ -1,22 +1,26 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import Navigation from '../components/Navigation.astro';
+import { getI18n } from '../i18n';
+import type { Locale } from '../i18n';
 
 interface Props {
   title: string;
   subtitle?: string;
   description?: string;
+  locale?: Locale;
 }
 
-const { title, subtitle, description } = Astro.props;
+const { title, subtitle, description, locale = 'zh' } = Astro.props;
+const t = getI18n(locale);
 ---
 
-<BaseLayout title={title} description={description ?? subtitle}>
-  <Navigation />
+<BaseLayout title={title} description={description ?? subtitle} locale={locale}>
+  <Navigation locale={locale} />
   <main class="story-page">
     <div class="container">
       <header class="story-header">
-        <p class="story-kicker">星际档案 · 编年体</p>
+        <p class="story-kicker">{t.storyKicker}</p>
         <h1 class="story-title">{title}</h1>
         {subtitle && <p class="story-subtitle">{subtitle}</p>}
       </header>

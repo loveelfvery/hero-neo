@@ -1,12 +1,18 @@
 ---
 import StoryLayout from '../layouts/StoryLayout.astro';
 import Timeline from '../components/Timeline.astro';
-import { categoryMeta, eventsForPage } from '../data/timeline';
-import { site } from '../data/site';
+import { eventsForPage, getI18n } from '../i18n';
 
-const meta = categoryMeta.education;
+const locale = 'zh';
+const t = getI18n(locale);
+const meta = t.categoryMeta.education;
 ---
 
-<StoryLayout title={meta.title} subtitle={meta.subtitle} description={`${site.name} — 求学`}>
-  <Timeline events={eventsForPage('education')} />
+<StoryLayout
+  locale={locale}
+  title={meta.title}
+  subtitle={meta.subtitle}
+  description={`${t.site.name} — ${meta.title}`}
+>
+  <Timeline events={eventsForPage(locale, 'education')} />
 </StoryLayout>

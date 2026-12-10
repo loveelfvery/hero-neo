@@ -2,13 +2,18 @@
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
 import ThreeBackground from '../components/ThreeBackground.astro';
-import { site } from '../data/site';
+import { getI18n } from '../i18n';
+import type { Locale } from '../i18n';
 import { withBase } from '../utils/baseUrl';
 
 interface Props {
   title?: string;
   description?: string;
+  locale?: Locale;
 }
+
+const locale = Astro.props.locale ?? 'zh';
+const site = getI18n(locale).site;
 
 const {
   title = site.name,

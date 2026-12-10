@@ -1,0 +1,114 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navigation from '../../components/Navigation.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getI18n } from '../../i18n';
+
+const locale = 'en';
+const t = getI18n(locale);
+const p = t.pages.projects;
+
+const allProjects = await getCollection('projectsEn');
+const featuredProjects = allProjects.filter((proj) => proj.data.featured);
+const otherProjects = allProjects.filter((proj) => !proj.data.featured);
+---
+
+<BaseLayout locale={locale} title={`${p.title} — ${t.site.name}`} description={p.description}>
+  <Navigation locale={locale} />
+
+  <main class="projects-page">
+    <div class="container">
+      <header class="projects-header">
+        <h1 class="page-title">{p.title}</h1>
+        <p class="page-subtitle">{p.subtitle}</p>
+      </header>
+
+      {featuredProjects.length > 0 && (
+        <section class="featured-section">
+          <h2 class="section-title">{p.featured}</h2>
+          <div class="projects-grid featured-grid">
+            {featuredProjects.map((project) => (
+              <ProjectCard
+                title={project.data.title}
+                description={project.data.description}
+                image={project.data.image}
+                link={project.data.link}
+                github={project.data.github}
+                tags={project.data.tags}
+                featured={true}
+              />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {otherProjects.length > 0 && (
+        <section class="other-projects">
+          <h2 class="section-title">{p.other}</h2>
+          <div class="projects-grid">
+            {otherProjects.map((project) => (
+              <ProjectCard
+                title={project.data.title}
+                description={project.data.description}
+                image={project.data.image}
+                link={project.data.link}
+                github={project.data.github}
+                tags={project.data.tags}
+              />
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .projects-page {
+    min-height: 100vh;
+    padding: calc(var(--nav-height) + 2rem) 1.25rem 4rem;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .projects-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .page-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2.5rem, 7vw, 4rem);
+    margin-bottom: 1rem;
+    color: var(--color-text);
+  }
+
+  .page-subtitle {
+    color: var(--color-text-dim);
+    font-size: 1.1rem;
+    max-width: 640px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .section-title {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    color: var(--color-primary);
+    margin-bottom: 1.5rem;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .featured-section {
+    margin-bottom: 3rem;
+  }
+</style>
