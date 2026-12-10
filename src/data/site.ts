@@ -3,9 +3,9 @@
 export const site = {
   name: '刘远新',
   nameEn: 'Hero Neo',
-  tagline: '十八年公募资管科技 · 从筹建到规模化 · 金融云与 AI 落地',
+  tagline: '18 年公募资管 · 7 年高管 · 金融云与 AI Coding 落地',
   description:
-    '公募基金 CIO，长期从事基金科技、运营与互联网金融建设；擅长金融云、大数据、LLM/RAG/Agent 与强合规下的精益交付。个人站点 Hero Neo 归档生平、作品与创作。',
+    '兼具战略与落地的公募基金科技高管：筹建一个月过检、科技成本较同业降低 40%+，牵头 AI 算力与六大核心业务系统；精通运营全链路与互联网金融裂变增长。本站归档求学、履职、荣誉与个人创作。',
   url: 'https://loveelfvery.github.io/hero-neo',
   locale: 'zh-CN',
   github: 'https://github.com/loveelfvery',
@@ -39,7 +39,8 @@ export const navItems: NavItem[] = [
 export const hero = {
   greeting: 'Hero Neo · 个人星际档案已接入',
   title: site.name,
-  subtitle: '公募基金 CIO · 金融云 · AI独立创作 · 硕士 · 中共党员',
+  subtitle: '公募基金 CIO · 金融云 · AI 独立创作 · 硕士 · 中共党员',
+  lead: '18 年专注公募赛道 · 0→1 筹建与规模化运营 · LLM/RAG/Agent 与强合规精益交付',
   badges: [
     '金融云',
     'LLM · RAG · Agent',

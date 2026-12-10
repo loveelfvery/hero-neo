@@ -10,16 +10,20 @@ export type GalleryItem = {
 
 interface Props {
   items: GalleryItem[];
+  /** qrcode：扫码图完整展示；document：证书/扫描件；默认 document */
+  variant?: 'document' | 'qrcode';
 }
 
-const { items } = Astro.props;
+const { items, variant = 'document' } = Astro.props;
 ---
 
-<ul class="media-gallery">
+<ul class:list={['media-gallery', variant]}>
   {items.map((item) => (
     <li class="media-card">
       <a class="media-link" href={withBase(item.image)} target="_blank" rel="noopener noreferrer">
-        <img src={withBase(item.image)} alt={item.title} loading="lazy" decoding="async" />
+        <div class="media-visual">
+          <img src={withBase(item.image)} alt={item.title} loading="lazy" decoding="async" />
+        </div>
         <div class="media-caption">
           <h3>{item.title}</h3>
           {item.subtitle && <p>{item.subtitle}</p>}
@@ -35,39 +39,85 @@ const { items } = Astro.props;
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
     gap: 1.25rem;
+  }
+
+  .media-gallery.document {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+
+  .media-gallery.qrcode {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   }
 
   .media-card {
     margin: 0;
+    min-width: 0;
   }
 
   .media-link {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
     border-radius: 0.85rem;
     overflow: hidden;
     border: 1px solid var(--color-border);
     background: var(--color-bg-card);
     text-decoration: none;
-    transition: border-color 0.2s ease, transform 0.2s ease;
+    transition:
+      border-color 0.2s ease,
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
   }
 
   .media-link:hover {
     border-color: var(--color-primary);
     transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(59, 130, 246, 0.12);
   }
 
-  .media-link img {
+  .media-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(ellipse at 50% 30%, rgba(59, 130, 246, 0.08), transparent 65%),
+      #0a0f1a;
+    flex-shrink: 0;
+  }
+
+  .document .media-visual {
+    padding: 1rem 1.1rem;
+    min-height: 200px;
+  }
+
+  .document .media-visual img {
     width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
+    height: auto;
+    max-height: min(360px, 52vw);
+    object-fit: contain;
     display: block;
-    background: #0a0f1a;
+    border-radius: 0.35rem;
+  }
+
+  .qrcode .media-visual {
+    padding: 1.35rem 1.5rem;
+    aspect-ratio: 1;
+  }
+
+  .qrcode .media-visual img {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: center;
+    display: block;
   }
 
   .media-caption {
     padding: 0.85rem 1rem 1rem;
+    margin-top: auto;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
   }
 
   .media-caption h3 {
@@ -82,5 +132,6 @@ const { items } = Astro.props;
     margin: 0.35rem 0 0;
     font-size: 0.8rem;
     color: var(--color-text-dim);
+    line-height: 1.45;
   }
 </style>

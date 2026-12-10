@@ -24,6 +24,7 @@ const avatarSrc = withBase(site.avatar);
       <span class="title-text">{hero.title}</span>
     </h1>
     <p class="hero-subtitle">{hero.subtitle}</p>
+    {hero.lead && <p class="hero-description">{hero.lead}</p>}
     <div class="hero-buttons">
       <a href={withBase(hero.primaryCta.href.replace(/^\//, ''))} class="btn btn-primary">
         <span>{hero.primaryCta.label}</span>

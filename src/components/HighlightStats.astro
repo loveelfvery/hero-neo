@@ -1,0 +1,68 @@
+---
+import type { HighlightStat } from '../data/highlights';
+
+interface Props {
+  items: HighlightStat[];
+  compact?: boolean;
+}
+
+const { items, compact = false } = Astro.props;
+---
+
+<dl class:list={['highlight-stats', { compact }]}>
+  {items.map((item) => (
+    <div class="stat">
+      <dt>{item.label}</dt>
+      <dd class="stat-value">{item.value}</dd>
+      {item.detail && <dd class="stat-detail">{item.detail}</dd>}
+    </div>
+  ))}
+</dl>
+
+<style>
+  .highlight-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 1rem;
+    margin: 0 0 2.5rem;
+    padding: 1.25rem 1.35rem;
+    border-radius: 1rem;
+    border: 1px solid var(--color-border);
+    background: linear-gradient(145deg, rgba(59, 130, 246, 0.06), rgba(139, 92, 246, 0.04));
+  }
+
+  .highlight-stats.compact {
+    margin-bottom: 0;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    padding: 1rem;
+  }
+
+  .stat {
+    margin: 0;
+    text-align: center;
+    min-width: 0;
+  }
+
+  .stat dt {
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    color: var(--color-text-dim);
+    margin-bottom: 0.35rem;
+  }
+
+  .stat-value {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    line-height: 1.2;
+  }
+
+  .stat-detail {
+    margin: 0.35rem 0 0;
+    font-size: 0.68rem;
+    color: var(--color-text-dim);
+    line-height: 1.35;
+  }
+</style>

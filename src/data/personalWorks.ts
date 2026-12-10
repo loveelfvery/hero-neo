@@ -17,7 +17,7 @@ export const personalWorks: PersonalWork[] = [
     category: '科技',
     platform: '微信',
     title: '无畏AI 小程序',
-    note: '微信扫码体验（二维码见展示图）',
+    note: 'AI 助手与创作实验',
     image: 'media/works/wuwei-ai.jpg',
     featured: true,
   },

@@ -15,19 +15,24 @@ const featured = personalWorks.filter((w) => w.featured);
   <main class="creations-page">
     <div class="container">
       <header class="page-header">
+        <p class="page-kicker">创作归档 · 可扫码体验</p>
         <h1 class="page-title">个人作品</h1>
-        <p class="page-subtitle">摘自个人作品集：微信侧创作、内部实验项目与任职期间科技产出。</p>
+        <p class="page-subtitle">
+          摘自个人作品集：微信侧 AI 创作与小游戏、内部实验项目，以及任职期间取得软著的公司科技系统（详情见「履职作品」）。
+        </p>
       </header>
 
       {featured.length > 0 && (
-        <section class="section">
+        <section class="section qr-section">
           <h2 class="section-title">微信 · 扫码体验</h2>
+          <p class="section-lead">使用微信扫一扫识别下图；点击卡片可查看原图。</p>
           <MediaGallery
+            variant="qrcode"
             items={featured.map((w) => ({
               id: w.id,
               title: w.title,
               image: w.image!,
-              subtitle: w.note,
+              subtitle: [w.platform, w.note].filter(Boolean).join(' · '),
             }))}
           />
         </section>
@@ -63,13 +68,21 @@ const featured = personalWorks.filter((w) => w.featured);
   }
 
   .container {
-    max-width: 1200px;
+    max-width: 1120px;
     margin: 0 auto;
   }
 
   .page-header {
     text-align: center;
-    margin-bottom: 2.5rem;
+    margin-bottom: 2.75rem;
+  }
+
+  .page-kicker {
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    margin: 0 0 0.75rem;
   }
 
   .page-title {
@@ -81,25 +94,39 @@ const featured = personalWorks.filter((w) => w.featured);
 
   .page-subtitle {
     margin: 0 auto;
-    max-width: 640px;
+    max-width: 680px;
     color: var(--color-text-dim);
-    line-height: 1.6;
+    line-height: 1.65;
+    font-size: 1.02rem;
   }
 
   .section {
-    margin-bottom: 3rem;
+    margin-bottom: 3.25rem;
   }
 
   .section-title {
     font-family: var(--font-heading);
     font-size: 1.35rem;
     color: var(--color-primary);
+    margin: 0 0 0.35rem;
+  }
+
+  .section-lead {
     margin: 0 0 1.25rem;
+    font-size: 0.88rem;
+    color: var(--color-text-dim);
+  }
+
+  .qr-section {
+    padding: 1.5rem 1.35rem 1.75rem;
+    border-radius: 1.1rem;
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    background: linear-gradient(160deg, rgba(59, 130, 246, 0.07), rgba(10, 15, 26, 0.6));
   }
 
   .works-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: 1.25rem;
   }
 </style>

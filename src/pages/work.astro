@@ -1,6 +1,8 @@
 ---
 import StoryLayout from '../layouts/StoryLayout.astro';
 import Timeline from '../components/Timeline.astro';
+import HighlightStats from '../components/HighlightStats.astro';
+import { careerStats, coreCapabilities } from '../data/highlights';
 import { categoryMeta, eventsForPage } from '../data/timeline';
 import { site } from '../data/site';
 
@@ -8,5 +10,45 @@ const meta = categoryMeta.work;
 ---
 
 <StoryLayout title={meta.title} subtitle={meta.subtitle} description={`${site.name} — 工作`}>
+  <HighlightStats items={careerStats} />
+
+  <section class="capabilities">
+    <h2 class="capabilities-title">核心能力</h2>
+    <ul>
+      {coreCapabilities.map((line) => (
+        <li>{line}</li>
+      ))}
+    </ul>
+  </section>
+
   <Timeline events={eventsForPage('work')} />
 </StoryLayout>
+
+<style>
+  .capabilities {
+    margin-bottom: 2.5rem;
+    padding: 1.25rem 1.5rem;
+    border-radius: 1rem;
+    border: 1px solid var(--color-border);
+    background: var(--color-bg-card);
+  }
+
+  .capabilities-title {
+    margin: 0 0 1rem;
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    color: var(--color-primary);
+  }
+
+  .capabilities ul {
+    margin: 0;
+    padding-left: 1.15rem;
+    color: var(--color-text-dim);
+    line-height: 1.65;
+    font-size: 0.95rem;
+  }
+
+  .capabilities li + li {
+    margin-top: 0.5rem;
+  }
+</style>
