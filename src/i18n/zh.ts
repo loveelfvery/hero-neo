@@ -7,7 +7,7 @@ import type { I18nBundle, TimelinePageKey } from './types';
 
 export const zhBundle: I18nBundle = {
   locale: 'zh',
-  site: { ...site },
+  site: { ...site, logo: site.logo },
   navItems: [...navItems],
   hero: { ...hero },
   storyKicker: '星际档案 · 编年体',

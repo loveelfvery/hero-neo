@@ -49,6 +49,7 @@ export type SiteInfo = {
   github: string;
   email: string;
   avatar: string;
+  logo?: string;
   avatarAlt: string;
 };
 

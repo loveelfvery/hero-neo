@@ -12,7 +12,9 @@ export const site = {
   email: '122716306@qq.com',
   /** public/ 下资源路径，不含 BASE_URL 前缀 */
   avatar: 'hero-neo-avatar.svg',
-  avatarAlt: 'Hero Neo — 科幻头像占位',
+  /** 导航栏角标 */
+  logo: 'logo-mark.svg',
+  avatarAlt: 'Hero Neo — HN 品牌标识',
 } as const;
 
 /** 自建仓库（git remote origin），用于推送到 GitHub / 连接 Cloudflare Pages */

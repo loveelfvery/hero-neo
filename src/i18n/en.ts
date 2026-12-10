@@ -13,7 +13,8 @@ export const enBundle: I18nBundle = {
     github: 'https://github.com/loveelfvery',
     email: '122716306@qq.com',
     avatar: 'hero-neo-avatar.svg',
-    avatarAlt: 'Hero Neo — sci-fi avatar placeholder',
+    logo: 'logo-mark.svg',
+    avatarAlt: 'Hero Neo — HN brand mark',
   },
   navItems: [
     { href: '/', label: 'Home' },

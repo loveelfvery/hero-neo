@@ -44,8 +44,8 @@ const homeHref = hrefForLocale('/', locale);
       <a href={homeHref} class="logo">
         <img
           class="logo-avatar"
-          src={withBase(t.site.avatar)}
-          alt=""
+          src={withBase(t.site.logo ?? t.site.avatar)}
+          alt={t.site.avatarAlt}
           width={28}
           height={28}
           decoding="async"
