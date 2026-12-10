@@ -9,7 +9,7 @@ interface Props {
 
 const locale = Astro.props.locale ?? 'zh';
 const { hero, site } = getI18n(locale);
-const avatarSrc = withBase(site.logo ?? site.avatar);
+const avatarSrc = withBase(site.avatar);
 ---
 
 <section class="hero">
