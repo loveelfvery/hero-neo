@@ -15,9 +15,10 @@ html[data-theme="default"] {
   --color-border: #1E293B;
   --color-shadow: rgba(59, 130, 246, 0.2);
 
-  /* Typography */
-  --font-heading: 'Space Grotesk', system-ui, sans-serif;
-  --font-body: 'DM Sans', system-ui, sans-serif;
+  /* Typography（中文用 Noto Sans SC，避免回退到微软雅黑） */
+  --font-cjk: 'Noto Sans SC', sans-serif;
+  --font-heading: 'Space Grotesk', 'Noto Sans SC', sans-serif;
+  --font-body: 'DM Sans', 'Noto Sans SC', sans-serif;
 
   /* Spacing */
   --nav-height: 80px;
@@ -82,6 +83,9 @@ html {
   background: var(--color-bg-dark);
   color: var(--color-text);
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 /* Headings use Space Grotesk */

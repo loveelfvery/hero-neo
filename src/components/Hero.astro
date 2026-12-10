@@ -120,60 +120,28 @@ const avatarSrc = withBase(site.avatar);
   }
 
   .hero-title {
-    font-family: var(--font-heading);
+    font-family: var(--font-cjk);
     font-size: clamp(2rem, 9.5vw, 6.5rem);
-    font-weight: 700;
+    font-weight: 800;
     margin-bottom: 1rem;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
+    letter-spacing: 0.02em;
+    line-height: 1.12;
     word-break: break-word;
   }
 
   .title-text {
     position: relative;
     display: inline-block;
-    background-image: 
-      /* 1. 白色透明荧光笔划过光束 */
-      linear-gradient(
-        110deg,
-        transparent 0%,
-        transparent 38%,
-        rgba(255, 255, 255, 0.85) 50%,
-        transparent 62%,
-        transparent 100%
-      ),
-      /* 2. 原基础三色炫彩渐变 */
-      linear-gradient(135deg, #38BDF8 0%, #A855F7 50%, #EC4899 100%);
-    background-size: 250% 100%, 200% 100%;
+    color: #f8fafc;
+    text-shadow:
+      0 0 1px rgba(255, 255, 255, 0.9),
+      0 2px 24px rgba(56, 189, 248, 0.35);
+    background-image: linear-gradient(135deg, #e0f2fe 0%, #ddd6fe 42%, #fce7f3 100%);
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    animation: 
-      highlighterSweep 3.5s cubic-bezier(0.4, 0, 0.2, 1) infinite,
-      gradientFlow 5s ease infinite,
-      cleanBreathe 3s ease-in-out infinite;
-  }
-
-  /* 荧光笔划过特效：一次次平滑扫过文字 */
-  @keyframes highlighterSweep {
-    0% {
-      background-position: -150% 0, 0% 50%;
-    }
-    40%, 100% {
-      background-position: 150% 0, 100% 50%;
-    }
-  }
-
-  /* 纯净呼吸闪烁：无外发光雾，干净利落 */
-  @keyframes cleanBreathe {
-    0%, 100% {
-      opacity: 1;
-      transform: scale(1);
-    }
-    50% {
-      opacity: 0.75;
-      transform: scale(0.995);
-    }
+    animation: gradientFlow 12s ease infinite;
+    background-size: 200% 100%;
   }
 
   @keyframes gradientFlow {
@@ -186,21 +154,25 @@ const avatarSrc = withBase(site.avatar);
   }
 
   .hero-subtitle {
-    font-family: var(--font-heading);
-    font-size: clamp(1.25rem, 3vw, 1.75rem);
-    color: var(--color-text);
+    font-family: var(--font-cjk);
+    font-size: clamp(1.15rem, 2.8vw, 1.65rem);
+    color: #e2e8f0;
     margin-bottom: 1.5rem;
-    font-weight: 500;
+    font-weight: 600;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45);
   }
 
   .hero-description {
-    font-size: clamp(1rem, 1.5vw, 1.125rem);
-    color: var(--color-text-dim);
+    font-family: var(--font-cjk);
+    font-size: clamp(0.95rem, 1.5vw, 1.08rem);
+    color: #cbd5e1;
     margin-bottom: 2.5rem;
-    line-height: 1.7;
-    max-width: 600px;
+    line-height: 1.75;
+    font-weight: 500;
+    max-width: 640px;
     margin-left: auto;
     margin-right: auto;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.4);
   }
 
   .hero-buttons {
@@ -277,18 +249,24 @@ const avatarSrc = withBase(site.avatar);
   }
 
   .tech-badge {
+    font-family: var(--font-cjk);
     padding: 0.5rem 1rem;
-    background: rgba(59, 130, 246, 0.1);
-    border: 1px solid var(--color-border);
+    background: rgba(11, 19, 43, 0.82);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(148, 163, 184, 0.35);
     border-radius: 2rem;
-    font-size: 0.875rem;
-    color: var(--color-text-dim);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #e2e8f0;
+    letter-spacing: 0.02em;
     transition: all 0.2s ease;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
   }
 
   .tech-badge:hover {
     border-color: var(--color-primary);
-    color: var(--color-primary);
+    color: #f8fafc;
+    background: rgba(30, 58, 138, 0.75);
   }
 
   /* Decorative glows */

@@ -86,15 +86,18 @@ const { items, variant = 'document' } = Astro.props;
   }
 
   .document .media-visual {
-    padding: 1rem 1.1rem;
-    min-height: 200px;
+    /* 统一预览高度；竖版证书裁切展示，点击可看原图 */
+    height: 176px;
+    padding: 0.5rem 0.75rem;
+    overflow: hidden;
+    box-sizing: border-box;
   }
 
   .document .media-visual img {
     width: 100%;
-    height: auto;
-    max-height: min(360px, 52vw);
-    object-fit: contain;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
     display: block;
     border-radius: 0.35rem;
   }
