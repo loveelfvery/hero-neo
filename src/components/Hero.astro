@@ -27,7 +27,7 @@ const avatarSrc = withBase(site.avatar);
     </div>
     <div class="greeting">{hero.greeting}</div>
     <h1 class="hero-title">
-      <span class="title-text">{hero.title}</span>
+      <span class="shimmer-text">{hero.title}</span>
     </h1>
     <p class="hero-subtitle">{hero.subtitle}</p>
     {hero.lead && <p class="hero-description">{hero.lead}</p>}
@@ -110,7 +110,7 @@ const avatarSrc = withBase(site.avatar);
 
   .hero-title {
     font-family: var(--font-cjk);
-    font-size: clamp(2rem, 9.5vw, 6.5rem);
+    font-size: clamp(1.75rem, 6vw, 3.75rem);
     font-weight: 800;
     margin-bottom: 1rem;
     letter-spacing: 0.02em;
@@ -118,28 +118,9 @@ const avatarSrc = withBase(site.avatar);
     word-break: break-word;
   }
 
-  .title-text {
-    position: relative;
+  .hero-title :global(.shimmer-text) {
     display: inline-block;
-    color: #f8fafc;
-    text-shadow:
-      0 0 1px rgba(255, 255, 255, 0.9),
-      0 2px 24px rgba(56, 189, 248, 0.35);
-    background-image: linear-gradient(135deg, #e0f2fe 0%, #ddd6fe 42%, #fce7f3 100%);
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: gradientFlow 12s ease infinite;
-    background-size: 200% 100%;
-  }
-
-  @keyframes gradientFlow {
-    0%, 100% {
-      background-position: 0% 50%;
-    }
-    50% {
-      background-position: 100% 50%;
-    }
+    color: var(--color-accent-cyan);
   }
 
   .hero-subtitle {
@@ -316,7 +297,7 @@ const avatarSrc = withBase(site.avatar);
 
   /* Respect reduced motion */
   @media (prefers-reduced-motion: reduce) {
-    .title-text {
+    .hero-title :global(.shimmer-text) {
       animation: none;
     }
     .glow-1, .glow-2 {
