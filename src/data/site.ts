@@ -42,7 +42,7 @@ export const hero = {
   greeting: 'Hero Neo · 个人星际档案已接入',
   title: site.name,
   subtitle: '公募基金 CIO · 金融云 · AI 独立创作 · 硕士 · 中共党员',
-  lead: '18 年专注公募赛道 · 0→1 筹建与规模化运营 · LLM/RAG/Agent 与合规精益交付',
+  lead: '18 年专注公募赛道 · 0→1 筹建与规模化运营 · LLM/RAG/Agent · 合规精益交付',
   badges: [
     '金融云',
     'LLM · RAG · Agent',

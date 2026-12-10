@@ -31,7 +31,7 @@ export const enBundle: I18nBundle = {
     greeting: 'Hero Neo · Personal archive online',
     title: 'Yuanxin Liu',
     subtitle: 'Public-fund CIO · Financial cloud · AI creator · MSc · CPC member',
-    lead: '18 years in public funds · 0→1 launch & scale · LLM/RAG/Agent & lean compliant delivery',
+    lead: '18 years in public funds · 0→1 launch & scale · LLM/RAG/Agent · lean compliant delivery',
     badges: [
       'Financial Cloud',
       'LLM · RAG · Agent',
