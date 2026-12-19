@@ -1,0 +1,85 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Hero Neo — 0 到 1 · HN 连体徽记">
+  <defs>
+    <linearGradient id="gRing" gradientUnits="userSpaceOnUse" x1="20" y1="16" x2="238" y2="240">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset="0.22" stop-color="#38BDF8"/>
+      <stop offset="0.46" stop-color="#7DD3FC"/>
+      <stop offset="0.66" stop-color="#C084FC"/>
+      <stop offset="0.84" stop-color="#F472B6"/>
+      <stop offset="1" stop-color="#FB7185"/>
+    </linearGradient>
+    <linearGradient id="gHN" gradientUnits="userSpaceOnUse" x1="70" y1="68" x2="186" y2="188">
+      <stop offset="0" stop-color="#67E8F9"/>
+      <stop offset="0.5" stop-color="#C084FC"/>
+      <stop offset="1" stop-color="#F9A8D4"/>
+    </linearGradient>
+    <linearGradient id="gBeam" gradientUnits="userSpaceOnUse" x1="128" y1="186" x2="128" y2="22">
+      <stop offset="0" stop-color="#F59E0B"/>
+      <stop offset="0.42" stop-color="#FBBF24"/>
+      <stop offset="0.78" stop-color="#FCD34D"/>
+      <stop offset="1" stop-color="#FEF3C7"/>
+    </linearGradient>
+    <radialGradient id="gCore" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#38BDF8" stop-opacity="0.30"/>
+      <stop offset="0.55" stop-color="#A855F7" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#A855F7" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="fSoft" filterUnits="userSpaceOnUse" x="-40" y="-40" width="336" height="336">
+      <feGaussianBlur stdDeviation="2.6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="fBeam" filterUnits="userSpaceOnUse" x="-70" y="-70" width="396" height="396">
+      <feGaussianBlur stdDeviation="9" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <circle cx="128" cy="128" r="124" fill="#05030A"/>
+  <circle cx="128" cy="128" r="80" fill="url(#gCore)"/>
+
+  <!-- 18 道光线（第 18 道由金色光柱顶替） -->
+  <g stroke="url(#gRing)" stroke-width="4.5" stroke-linecap="butt" opacity="0.95">
+    <line x1="163.9" y1="29.3" x2="169.4" y2="14.3"/>
+    <line x1="195.5" y1="47.6" x2="205.8" y2="35.3"/>
+    <line x1="218.9" y1="75.5" x2="232.8" y2="67.5"/>
+    <line x1="231.4" y1="109.8" x2="247.2" y2="107"/>
+    <line x1="231.4" y1="146.2" x2="247.2" y2="149"/>
+    <line x1="218.9" y1="180.5" x2="232.8" y2="188.5"/>
+    <line x1="195.5" y1="208.4" x2="205.8" y2="220.7"/>
+    <line x1="163.9" y1="226.7" x2="169.4" y2="241.7"/>
+    <line x1="128" y1="233" x2="128" y2="249"/>
+    <line x1="92.1" y1="226.7" x2="86.6" y2="241.7"/>
+    <line x1="60.5" y1="208.4" x2="50.2" y2="220.7"/>
+    <line x1="37.1" y1="180.5" x2="23.2" y2="188.5"/>
+    <line x1="24.6" y1="146.2" x2="8.8" y2="149"/>
+    <line x1="24.6" y1="109.8" x2="8.8" y2="107"/>
+    <line x1="37.1" y1="75.5" x2="23.2" y2="67.5"/>
+    <line x1="60.5" y1="47.6" x2="50.2" y2="35.3"/>
+    <line x1="92.1" y1="29.3" x2="86.6" y2="14.3"/>
+  </g>
+
+  <!-- 0：主环 -->
+  <circle cx="128" cy="128" r="96" fill="none" stroke="url(#gRing)" stroke-width="8" filter="url(#fSoft)"/>
+  <circle cx="128" cy="128" r="96" fill="none" stroke="#FFFFFF" stroke-width="2.2" opacity="0.65"/>
+
+  <!-- 金色光柱 -->
+  <line x1="128" y1="186" x2="128" y2="24" stroke="#FBBF24" stroke-width="30" opacity="0.32" filter="url(#fBeam)"/>
+  <line x1="128" y1="186" x2="128" y2="24" stroke="url(#gBeam)" stroke-width="15"/>
+  <line x1="128" y1="186" x2="128" y2="24" stroke="#FFFBEB" stroke-width="4" opacity="0.7"/>
+
+  <!-- HN 连体字 -->
+  <g stroke="url(#gHN)" stroke-width="14" stroke-linecap="butt" fill="none" filter="url(#fSoft)">
+    <path d="M74 72 V186"/>
+    <path d="M74 128 H128"/>
+    <path d="M128 72 L182 186"/>
+    <path d="M182 72 V186"/>
+  </g>
+
+  <!-- 顶端光线：全部落在画布内，不再出边 -->
+  <g stroke="#FEF3C7" stroke-width="4.5" stroke-linecap="round" opacity="0.95">
+    <line x1="140" y1="24" x2="155" y2="24"/>
+    <line x1="116" y1="24" x2="101" y2="24"/>
+    <line x1="135" y1="17" x2="143" y2="9"/>
+    <line x1="121" y1="17" x2="113" y2="9"/>
+  </g>
+</svg>
