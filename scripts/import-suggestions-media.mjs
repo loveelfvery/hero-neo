@@ -28,6 +28,7 @@ const awards = [
   ['虹口区新时代奋斗先进个人.jpg', 'hongkou-advanced.jpg'],
   ['证券业执业证书.jpg', 'securities-license.jpg'],
   ['量化投资管理平台软件著作权证书.jpg', 'copyright-quant.jpg'],
+  ['中级经济师.jpg', 'intermediate-economist.jpg'],
 ];
 
 const works = [

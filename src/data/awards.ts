@@ -16,6 +16,7 @@ export const awards: AwardItem[] = [
   { id: 'cisp', title: 'CISP 注册信息安全专业人员', category: '职业资格', image: 'media/awards/cisp.jpg' },
   { id: 'ocp-dba', title: 'Oracle OCP DBA', category: '职业资格', image: 'media/awards/ocp-dba.jpg' },
   { id: 'social-worker', title: '社会工作师', category: '职业资格', image: 'media/awards/social-worker.jpg' },
+  { id: 'intermediate-economist', title: '中级经济师（工商管理）', category: '职业资格', image: 'media/awards/intermediate-economist.jpg' },
   { id: 'hongkou-advanced', title: '上海市虹口区新时代奋斗先进个人', category: '荣誉奖项', image: 'media/awards/hongkou-advanced.jpg' },
   { id: 'social-work-activist', title: '社会工作积极分子', category: '荣誉奖项', image: 'media/awards/social-work-activist.jpg' },
   { id: 'manager-training', title: '新任基层管理者培养项目结业证书', category: '荣誉奖项', image: 'media/awards/manager-training.jpg' },

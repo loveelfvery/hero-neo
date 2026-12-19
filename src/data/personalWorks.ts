@@ -87,7 +87,7 @@ export const personalWorks: PersonalWork[] = [
     category: '科技内部',
     platform: '自有服务',
     title: 'sunfund 阳光私募',
-    note: '私募相关实验项目',
+    note: 'ArchimedesFund 私募实验',
   },
   {
     id: 'aihotag',
@@ -115,6 +115,20 @@ export const personalWorks: PersonalWork[] = [
     title: '海外历史演讲档案',
   },
   {
+    id: 'english-dialogue-agent',
+    category: '科技内部',
+    platform: '自有服务',
+    title: '英语对话学习智能体 Agent',
+    note: '口语练习与对话辅导',
+  },
+  {
+    id: 'ebook-tts-agent',
+    category: '科技内部',
+    platform: '自有服务',
+    title: '电子书转语音智能体 Agent',
+    note: '长文朗读与有声书实验',
+  },
+  {
     id: 'arpgone-mod',
     category: '游戏类',
     title: 'arpgone-flare-mod',
@@ -124,13 +138,13 @@ export const personalWorks: PersonalWork[] = [
     id: 'maze-duo',
     category: '游戏类',
     title: '双人迷宫大闯关',
-    note: 'iPad 双人对战迷宫',
+    note: 'iPad 访问 · 双人对战迷宫',
   },
   {
     id: 'wechat-trade',
     category: '公司科技',
     title: '微信交易平台',
-    note: '淳厚基金微信直销与交易',
+    note: '基金公司微信交易',
   },
   {
     id: 'quant-platform-corp',
@@ -151,7 +165,7 @@ export const personalWorks: PersonalWork[] = [
   {
     id: 'lingshu-corp',
     category: '公司科技',
-    title: '灵枢玄鉴智慧管理平台',
+    title: '灵书玄鉴管理平台',
   },
   {
     id: 'mingyao-corp',
@@ -161,7 +175,7 @@ export const personalWorks: PersonalWork[] = [
   {
     id: 'sse-fintech-cloud',
     category: '公司科技',
-    title: '新型数字基础设施 · 上交所金融行业云',
+    title: '新型金融科技基础设施 · 上交所金融行业云',
     note: '上海金融科技中心建设三周年优秀成果奖',
   },
 ];
