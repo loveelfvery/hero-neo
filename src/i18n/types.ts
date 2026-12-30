@@ -35,6 +35,7 @@ export type PersonalWork = {
   platform?: string;
   title: string;
   note?: string;
+  link?: string;
   image?: string;
   featured?: boolean;
 };

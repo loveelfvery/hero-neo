@@ -50,6 +50,7 @@ const featured = t.personalWorks.filter((w) => w.featured);
                   title={w.title}
                   description={[w.platform, w.note].filter(Boolean).join(' · ') || w.category}
                   image={w.image ? `/${w.image}` : undefined}
+                  link={w.link}
                   tags={[w.category, ...(w.platform ? [w.platform] : [])]}
                 />
               ))}

@@ -1,4 +1,4 @@
-export type WorkCategory = '科技' | '科技内部' | '游戏类' | '公司科技';
+export type WorkCategory = '科技' | '公网' | '科技内部' | '游戏类' | '公司科技';
 
 export type PersonalWork = {
   id: string;
@@ -6,6 +6,7 @@ export type PersonalWork = {
   platform?: string;
   title: string;
   note?: string;
+  link?: string;
   image?: string;
   featured?: boolean;
 };
@@ -47,6 +48,20 @@ export const personalWorks: PersonalWork[] = [
     note: '二维码',
     image: 'media/works/chef-master.jpg',
     featured: true,
+  },
+  {
+    id: 'hero-neo-archive',
+    category: '公网',
+    platform: '对外服务',
+    title: '个人星际档案',
+    link: 'https://loveelfvery.github.io/hero-neo/',
+  },
+  {
+    id: 'ai-era-ark',
+    category: '公网',
+    platform: '对外服务',
+    title: 'AI时代自救方舟',
+    link: 'https://loveelfvery.github.io/invitecode/',
   },
   {
     id: 'aote-study',
@@ -181,4 +196,4 @@ export const personalWorks: PersonalWork[] = [
   },
 ];
 
-export const workCategoryOrder: WorkCategory[] = ['科技', '科技内部', '游戏类', '公司科技'];
+export const workCategoryOrder: WorkCategory[] = ['科技', '公网', '科技内部', '游戏类', '公司科技'];
