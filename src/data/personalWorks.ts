@@ -1,4 +1,4 @@
-export type WorkCategory = '科技' | '公网' | '科技内部' | '游戏类' | '公司科技';
+export type WorkCategory = '科技' | '对外服务' | '科技内容' | '游戏类' | '公司科技';
 
 export type PersonalWork = {
   id: string;
@@ -51,91 +51,98 @@ export const personalWorks: PersonalWork[] = [
   },
   {
     id: 'hero-neo-archive',
-    category: '公网',
+    category: '对外服务',
     platform: '对外服务',
     title: '个人星际档案',
     link: 'https://loveelfvery.github.io/hero-neo/',
   },
   {
     id: 'ai-era-ark',
-    category: '公网',
+    category: '对外服务',
     platform: '对外服务',
     title: 'AI时代自救方舟',
     link: 'https://loveelfvery.github.io/invitecode/',
   },
   {
     id: 'aote-study',
-    category: '科技内部',
+    category: '科技内容',
     platform: '自有服务',
     title: '奥特学习闯关系统',
     note: '自有服务内网',
   },
   {
     id: 'family-mgmt',
-    category: '科技内部',
+    category: '科技内容',
     platform: '自有服务',
     title: '家庭管理系统',
     note: '自有服务内网',
   },
   {
+    id: 'twintowers',
+    category: '科技内容',
+    platform: '自有服务',
+    title: 'TwinTowers昆汀塔一体化平台',
+    note: '自有服务内网',
+  },
+  {
     id: 'quant-research',
-    category: '科技内部',
+    category: '科技内容',
     platform: '自有服务',
     title: '量化投研平台',
     note: '自有服务内网',
   },
   {
     id: 'wkman-arch',
-    category: '科技内部',
+    category: '科技内容',
     platform: '自有服务',
     title: 'wkman建筑设计管理系统',
   },
   {
     id: 'xianyu-helper',
-    category: '科技内部',
+    category: '科技内容',
     platform: '自有服务',
     title: '咸鱼怼怼砍',
   },
   {
     id: 'sunfund',
-    category: '科技内部',
+    category: '科技内容',
     platform: '自有服务',
     title: 'sunfund阳光私募',
     note: 'ArchimedesFund',
   },
   {
     id: 'aihotag',
-    category: '科技内部',
+    category: '科技内容',
     platform: '自有服务',
     title: 'AIHOTAG资讯知识库',
   },
   {
     id: 'hk-ro-prep',
-    category: '科技内部',
+    category: '科技内容',
     platform: '自有服务',
     title: '香港RO备考系统',
   },
   {
     id: 'accounting-prep',
-    category: '科技内部',
+    category: '科技内容',
     platform: '自有服务',
     title: '中级会计备考系统',
   },
   {
     id: 'history-speeches',
-    category: '科技内部',
+    category: '科技内容',
     platform: '自有服务',
     title: '海外历史演讲档案',
   },
   {
     id: 'english-dialogue-agent',
-    category: '科技内部',
+    category: '科技内容',
     platform: '自有服务',
     title: '英语对话学习智能体Agent',
   },
   {
     id: 'ebook-tts-agent',
-    category: '科技内部',
+    category: '科技内容',
     platform: '自有服务',
     title: '电子书转语音智能体Agent',
   },
@@ -196,4 +203,4 @@ export const personalWorks: PersonalWork[] = [
   },
 ];
 
-export const workCategoryOrder: WorkCategory[] = ['科技', '公网', '科技内部', '游戏类', '公司科技'];
+export const workCategoryOrder: WorkCategory[] = ['科技', '对外服务', '科技内容', '游戏类', '公司科技'];
